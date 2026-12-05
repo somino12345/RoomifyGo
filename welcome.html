@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | RoomifyGo — 2nd Floor Occupancy</title>
+    <link rel="stylesheet" href="css/welcome.css" />
+  </head>
+  <body class="dashboard-body">
+    <!-- Auth Loading Overlay until Firebase verifies session -->
+    <div id="authLoader" class="page-loader">
+      <div class="spinner spinner-dark"></div>
+      <p>Verifying session...</p>
+    </div>
+
+    <!-- Main 3-Column Workspace Layout -->
+    <div id="welcomeContent" class="app-layout hidden">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <div>
+            <span class="sidebar-title">ROOMIFYGO</span>
+            <span class="sidebar-sub">Campus Space Monitor</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <span class="sidebar-heading">WORKSPACE</span>
+          <nav class="sidebar-nav">
+            <button type="button" class="nav-item active" data-tab="overview">
+              <span>Overview &amp; Floor Map</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="directory">
+              <span>Room Directory</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <span class="sidebar-heading">BUILDING &amp; FLOOR</span>
+          <div class="building-box">
+            <strong>CEAFA Building</strong>
+            <span>Second Floor</span>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar" id="userInitials">U</div>
+            <div class="user-meta">
+              <strong id="userFullName">Loading...</strong>
+              <span id="userRoleBadge">Checking role...</span>
+              <small id="userIdNumber">—</small>
+            </div>
+          </div>
+          <button type="button" id="logoutBtn" class="btn-sidebar-logout">
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER MAIN AREA -->
+      <main class="main-workspace">
+        <!-- Dashboard Statistics -->
+        <!-- Dashboard Statistics (Clickable Cards) -->
+        <section class="top-stats-bar" aria-label="Room occupancy statistics">
+          <div
+            class="mini-stat stat-clickable"
+            id="statTotalCard"
+            title="View all rooms"
+          >
+            <span>Total Rooms</span>
+            <strong id="totalRoomsCount">0</strong>
+          </div>
+          <div
+            class="mini-stat stat-green stat-clickable"
+            id="statAvailableCard"
+            title="Filter available rooms"
+          >
+            <span>Available</span>
+            <strong id="availableRoomsCount">0</strong>
+          </div>
+          <div
+            class="mini-stat stat-red stat-clickable"
+            id="statOccupiedCard"
+            title="Filter occupied rooms"
+          >
+            <span>Occupied</span>
+            <strong id="occupiedRoomsCount">0</strong>
+          </div>
+          <div
+            class="mini-stat stat-amber stat-clickable"
+            id="statReservedCard"
+            role="button"
+            tabindex="0"
+            title="Click to view all reserved rooms & details"
+          >
+            <div class="stat-header-row">
+              <span>Reserved</span>
+              <small class="stat-click-hint">View Info &rarr;</small>
+            </div>
+            <strong id="reservedRoomsCount">0</strong>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE SVG FLOOR PLAN -->
+        <section class="workspace-card" id="floorMapSection">
+          <div class="card-top-bar">
+            <div>
+              <span class="eyebrow">CEAFA BUILDING • SECOND FLOOR</span>
+              <h1 class="workspace-title">
+                Interactive 2nd Floor Overview Map
+              </h1>
+              <p class="workspace-desc">
+                Click any room area directly on the floor Overview Map to view,
+                occupy, or reserve a schedule.
+              </p>
+            </div>
+
+            <div class="zoom-controls">
+              <button type="button" id="zoomOutBtn" title="Zoom Out">−</button>
+              <button type="button" id="zoomInBtn" title="Zoom In">+</button>
+              <button type="button" id="zoomResetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="status-legend" aria-label="Status color legend">
+            <span><i class="dot dot-available"></i> Available (Green)</span>
+            <span><i class="dot dot-occupied"></i> Occupied (Red)</span>
+            <span><i class="dot dot-reserved"></i> Reserved (Yellow)</span>
+          </div>
+
+          <div class="blueprint-viewport">
+            <div id="blueprintCanvas" class="blueprint-canvas">
+              <p class="loading-text">Loading second floor plan...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROOM DIRECTORY LIST -->
+        <section class="workspace-card" id="directorySection">
+          <div class="card-top-bar">
+            <div>
+              <span class="eyebrow">SECOND FLOOR DIRECTORY</span>
+              <h2 class="section-subtitle">All Monitored Rooms</h2>
+            </div>
+            <div class="filter-controls">
+              <input
+                type="text"
+                id="roomSearchInput"
+                placeholder="Search room, purpose, or user..."
+              />
+              <select id="statusFilter" aria-label="Filter rooms by status">
+                <option value="ALL">All Status</option>
+                <option value="AVAILABLE">Available</option>
+                <option value="OCCUPIED">Occupied</option>
+                <option value="RESERVE">Reserved</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="roomsListContainer" class="directory-grid">
+            <p class="loading-text">Synchronizing rooms with Firestore...</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT SUMMARY PANEL -->
+      <aside class="inspector-panel">
+        <span class="eyebrow">LIVE FLOOR STATUS</span>
+        <h2 class="inspector-title">Selected Room</h2>
+
+        <div id="noRoomSelected" class="empty-inspector">
+          <div class="target-icon" aria-hidden="true">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="3" x2="12" y2="7"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+              <line x1="3" y1="12" x2="7" y2="12"></line>
+              <line x1="17" y1="12" x2="21" y2="12"></line>
+            </svg>
+          </div>
+          <strong>No room selected</strong>
+          <p>
+            Click any room on the 2nd floor SVG map or directory to open the
+            Room Details modal.
+          </p>
+        </div>
+
+        <div id="selectedRoomDetails" class="active-inspector hidden">
+          <div class="inspector-header">
+            <div>
+              <h3 id="detailRoomName" class="detail-room-title">—</h3>
+              <span id="detailRoomType" class="room-type-tag">Room ID: —</span>
+            </div>
+            <span id="detailStatusBadge" class="badge badge-available"
+              >AVAILABLE</span
+            >
+          </div>
+
+          <div class="info-box">
+            <div class="info-row">
+              <span>Status</span>
+              <strong id="detailStatusText">AVAILABLE</strong>
+            </div>
+            <div class="info-row">
+              <span>Current User</span>
+              <strong id="detailUserName">—</strong>
+            </div>
+            <div class="info-row">
+              <span>Grade &amp; Section</span>
+              <strong id="detailGradeSection">—</strong>
+            </div>
+            <div class="info-row">
+              <span>Purpose</span>
+              <strong id="detailPurpose">—</strong>
+            </div>
+            <div class="info-row">
+              <span>Date</span>
+              <strong id="detailDate">—</strong>
+            </div>
+            <div class="info-row">
+              <span>Time / Duration</span>
+              <strong id="detailTimeRange">—</strong>
+            </div>
+          </div>
+
+          <div class="schedule-section">
+            <span
+              class="sidebar-heading"
+              style="padding-left: 0; margin-bottom: 0.4rem"
+            >
+              UPCOMING RESERVATIONS
+            </span>
+            <div id="inspectorReservationsList" class="reservations-list">
+              <p class="empty-schedule-text">No upcoming reservations.</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="reopenModalBtn"
+            class="btn btn-primary"
+            style="width: 100%; margin-top: 0.75rem"
+          >
+            Manage / Reserve Room
+          </button>
+        </div>
+
+        <div class="inspector-notice">
+          Rooms auto-occupy at reservation start time and auto-release when
+          duration ends. You can still reserve future slots while a room is
+          occupied.
+        </div>
+      </aside>
+    </div>
+
+    <!-- ROOM DETAILS MODAL -->
+    <div
+      id="roomModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalRoomTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" id="modalRoomIdLabel">ROOM ID: —</span>
+            <h2 id="modalRoomTitle">Room Details</h2>
+          </div>
+          <button
+            type="button"
+            id="closeModalBtn"
+            class="modal-close-btn"
+            aria-label="Close Modal"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-status-banner">
+          <span>Current Status:</span>
+          <span id="modalCurrentStatusBadge" class="badge badge-available"
+            >AVAILABLE</span
+          >
+        </div>
+
+        <div id="modalAlert" class="modal-alert hidden"></div>
+
+        <!-- Existing Active Occupied Room Info Display -->
+        <div id="activeRoomSummaryBox" class="info-box hidden">
+          <div class="info-row">
+            <span>Occupied By</span>
+            <strong id="modalInfoUserName">—</strong>
+          </div>
+          <div class="info-row">
+            <span>Grade &amp; Section</span>
+            <strong id="modalInfoGradeSection">—</strong>
+          </div>
+          <div class="info-row">
+            <span>Purpose</span>
+            <strong id="modalInfoPurpose">—</strong>
+          </div>
+          <div class="info-row">
+            <span>Schedule / Ends At</span>
+            <strong id="modalInfoTimeRange">—</strong>
+          </div>
+        </div>
+
+        <!-- Upcoming Reservations Inside Modal (with Cancel button for owner) -->
+        <div id="modalReservationsSection" class="modal-reservations-box">
+          <div class="modal-sub-header">
+            <span>Scheduled Reservations</span>
+            <small id="modalResCount">0</small>
+          </div>
+          <div id="modalReservationsList" class="reservations-list">
+            <p class="empty-schedule-text">No scheduled reservations yet.</p>
+          </div>
+        </div>
+
+        <form id="roomDetailsForm" novalidate>
+          <input type="hidden" id="modalRoomId" />
+          <input type="hidden" id="modalRoomNumber" />
+
+          <div id="actionFieldsContainer">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="modalStatusSelect">Action / Mode *</label>
+                <select id="modalStatusSelect" required>
+                  <option value="RESERVE">RESERVE (Future / Timed Slot)</option>
+                  <option value="OCCUPIED">OCCUPIED (Occupy Now)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="modalPurpose">Purpose *</label>
+                <select id="modalPurpose" required>
+                  <option value="">-- Select Purpose --</option>
+                  <option value="Meeting">Meeting</option>
+                  <option value="Regular Class">Regular Class</option>
+                  <option value="Examination">Examination</option>
+                </select>
+                <small class="field-error" id="purposeError"></small>
+              </div>
+            </div>
+
+            <!-- Date & Time Fields for RESERVE -->
+            <div id="reserveScheduleFields">
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="modalReserveDate">Date *</label>
+                  <input type="date" id="modalReserveDate" />
+                  <small class="field-error" id="dateError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="modalStartTime">Start Time *</label>
+                  <input type="time" id="modalStartTime" />
+                  <small class="field-error" id="startTimeError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="modalEndTime">End Time *</label>
+                  <input type="time" id="modalEndTime" />
+                  <small class="field-error" id="endTimeError"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Date & Duration Fields for OCCUPIED -->
+            <div id="occupiedDurationFields" class="hidden">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="modalOccupiedDate">Date (Today)</label>
+                  <input type="date" id="modalOccupiedDate" readonly disabled />
+                </div>
+
+                <div class="form-group">
+                  <label for="modalDurationSelect">Time Duration *</label>
+                  <select id="modalDurationSelect">
+                    <option value="30">30 Minutes</option>
+                    <option value="60" selected>1 Hour</option>
+                    <option value="90">1 Hour 30 Mins</option>
+                    <option value="120">2 Hours</option>
+                    <option value="180">3 Hours</option>
+                    <option value="240">4 Hours</option>
+                    <option value="300">5 Hours</option>
+                  </select>
+                  <small class="field-error" id="durationError"></small>
+                </div>
+              </div>
+              <p class="duration-preview-note" id="occupiedEndPreview">
+                Auto-releases at: —
+              </p>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Username (Account)</label>
+                <input type="text" id="modalAutoUserName" readonly disabled />
+              </div>
+
+              <div class="form-group">
+                <label>Grade &amp; Section (Account)</label>
+                <input
+                  type="text"
+                  id="modalAutoGradeSection"
+                  readonly
+                  disabled
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              id="releaseRoomBtn"
+              class="btn btn-danger hidden"
+            >
+              End Occupancy Now
+            </button>
+            <button type="button" id="cancelModalBtn" class="btn btn-secondary">
+              Close
+            </button>
+            <button type="submit" id="saveRoomBtn" class="btn btn-primary">
+              Confirm Reservation
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ALL RESERVED ROOMS OVERVIEW MODAL (Opens when clicking RESERVED card at top) -->
+    <div
+      id="reservedOverviewModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reservedOverviewTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">CEAFA BUILDING • 2ND FLOOR</span>
+            <h2 id="reservedOverviewTitle">Reserved Rooms &amp; Schedules</h2>
+          </div>
+          <button
+            type="button"
+            id="closeReservedOverviewBtn"
+            class="modal-close-btn"
+            aria-label="Close Modal"
+          >
+            &times;
+          </button>
+        </div>
+
+        <p class="workspace-desc" style="margin: 0.4rem 0 1rem">
+          List of all rooms with active or upcoming reservations. Click a room
+          card to inspect it on the map.
+        </p>
+
+        <div id="allReservedRoomsContainer" class="all-reserved-list">
+          <p class="empty-schedule-text">No reserved rooms at the moment.</p>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            id="doneReservedOverviewBtn"
+            class="btn btn-secondary"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/welcome.js"></script>
+  </body>
+</html>

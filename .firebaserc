@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "occupancy-room-system-96e22"
+  },
+  "targets": {
+    "occupancy-room-system-96e22": {
+      "hosting": {
+        "main": [
+          "roomifygo"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | RoomifyGo</title>
+    <link rel="stylesheet" href="css/register.css" />
+  </head>
+  <body>
+    <main class="auth-wrapper">
+      <div class="auth-card auth-card-wide">
+        <!-- Brand Header -->
+        <header class="brand-header">
+          <div class="brand-logo" aria-hidden="true">
+            <img
+              src="/img/earistlogo.svg"
+              alt="EARIST Logo"
+              width="64"
+              height="64"
+              style="display: block; object-fit: contain"
+            />
+          </div>
+          <span class="brand-name">ROOMIFYGO</span>
+          <span class="brand-subtitle"
+            >Classroom &amp; Laboratory Monitoring Portal</span
+          >
+        </header>
+
+        <h1 class="auth-title">Create Your Account</h1>
+        <p class="auth-description">
+          Register as a Professor or Officer to access room monitoring.
+        </p>
+
+        <!-- Alert Notification Area -->
+        <div id="alertBox" class="alert hidden" role="alert"></div>
+
+        <!-- Registration Form -->
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="e.g., Juan Dela Cruz"
+                autocomplete="name"
+                required
+              />
+              <small class="field-error" id="fullNameError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="accountType">Account Type</label>
+              <select id="accountType" name="accountType" required>
+                <option value="" disabled selected>Select role...</option>
+                <option value="Professor">Professor</option>
+                <option value="Officer">Officer</option>
+              </select>
+              <small class="field-error" id="accountTypeError"></small>
+            </div>
+          </div>
+
+          <!-- CONDITIONAL FIELDS PARA SA OFFICER (Naka-hidden muna) -->
+          <div class="form-row hidden" id="officerExtraGroup">
+            <div class="form-group">
+              <label for="officerPosition">Officer Position</label>
+              <select id="officerPosition" name="officerPosition">
+                <option value="" disabled selected>Select position...</option>
+                <option value="Mayor">Mayor</option>
+                <option value="Vice Mayor">Vice Mayor</option>
+                <option value="PIO">PIO</option>
+                <option value="Assistant Secretary">Assistant Secretary</option>
+                <option value="Secretary">Secretary</option>
+                <option value="Auditor">Auditor</option>
+                <option value="Treasurer">Treasurer</option>
+              </select>
+              <small class="field-error" id="officerPositionError"></small>
+            </div>
+
+            <!-- Grade and Section user input -->
+            <div class="form-group">
+              <label for="gradeAndSection">Grade and Section</label>
+              <input
+                type="text"
+                id="gradeAndSection"
+                name="gradeAndSection"
+                placeholder="BSCPE-1A"
+              />
+              <small class="field-error" id="gradeAndSectionError"></small>
+            </div>
+          </div>
+
+          <!-- ID Number input -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="idNumber">ID Number</label>
+              <input
+                type="text"
+                id="idNumber"
+                name="idNumber"
+                placeholder="Input your Student/ID number"
+                required
+              />
+              <small class="field-error" id="idNumberError"></small>
+            </div>
+
+            <!-- Email input -->
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="e.g., juan@university.edu.ph"
+                autocomplete="email"
+                required
+              />
+              <small class="field-error" id="emailError"></small>
+            </div>
+          </div>
+
+          <!-- Password input -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Min. 8 chars, uppercase, lowercase & number"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <small class="field-error" id="passwordError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirmPassword"
+                aria-label="Show confirm password"
+              >
+                Show
+              </button>
+            </div>
+            <small class="field-error" id="confirmPasswordError"></small>
+          </div>
+
+          <button type="submit" id="registerBtn" class="btn btn-primary">
+            <span class="btn-text">Create Account</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <footer class="auth-footer">
+          <p>
+            Already have an account?
+            <a href="index.html" class="text-link">Back to Login</a>
+          </p>
+        </footer>
+      </div>
+    </main>
+
+    <script type="module" src="js/register.js"></script>
+  </body>
+</html>

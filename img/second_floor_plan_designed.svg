@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1530" viewBox="140 240 1220 1530">
+  <title>Second Floor Plan - Vector Reconstruction</title>
+  <desc>Editable vector reconstruction of the uploaded hand-drawn second-floor plan.</desc>
+  <defs>
+    <style>
+      .wall{fill:none;stroke:#292929;stroke-width:7;stroke-linecap:square;stroke-linejoin:miter}
+      .inner{fill:none;stroke:#353535;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}
+      .thin{fill:none;stroke:#444;stroke-width:2.2}
+      .faint{fill:none;stroke:#666;stroke-width:1.4}
+      .label{font-family:Arial,Helvetica,sans-serif;font-size:25px;fill:#171717;letter-spacing:2px}
+      .small{font-family:Arial,Helvetica,sans-serif;font-size:19px;fill:#171717;letter-spacing:1.5px}
+      .tiny{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#171717}
+      .marker{fill:#111}
+      .wall{stroke:#26364a;stroke-width:7}
+      .inner{stroke:#344b63;stroke-width:4}
+      .thin{stroke:#62758a;stroke-width:2.2}
+      .faint{stroke:#8b9bad;stroke-width:1.4}
+      .label,.small,.tiny{fill:#20344b}
+      text{paint-order:stroke;stroke:#f8fafc;stroke-width:0.35px;stroke-linejoin:round}
+
+      .room-surface {
+        fill: #d7eadb;
+        stroke: none;
+        cursor: pointer;
+        transition: fill 650ms ease-in-out;
+      }
+      .room-surface[data-status="available"] { fill: #d7eadb; }
+      .room-surface[data-status="occupied"] { fill: #f2caca; }
+      .room-surface[data-status="reserved"] { fill: #f5e7b5; }
+      .room-indicator {
+        fill: none;
+        stroke: #344b63;
+        stroke-width: 4;
+        filter: none;
+        pointer-events: none;
+      }
+    </style>
+  </defs>
+  <rect x="140" y="240" width="1220" height="1530" fill="#f3f6fa"/>
+  <g id="plan-heading" font-family="Arial, Helvetica, sans-serif">
+    <text x="165" y="252" font-size="13" font-weight="700" letter-spacing="2.2" fill="#60758c">BUILDING FLOOR PLAN  /  LEVEL 02</text>
+    <path d="M165 258 H1332" stroke="#d5e0eb" stroke-width="2"/>
+  </g>
+  <!-- soft room color coding, placed beneath the original wall geometry -->
+  <g id="room-colors" stroke="none">
+    <rect x="181" y="272" width="143" height="350" rx="5" fill="#d7eadb" class="room-surface" data-room-id="room-lab2" data-status="available"/>
+    <rect x="329" y="273" width="151" height="108" rx="5" fill="#d7eadb"/>
+    <rect x="486" y="273" width="300" height="108" rx="5" fill="#d7eadb" class="room-surface" data-room-id="room-lab" data-status="available"/>
+    <rect x="792" y="273" width="303" height="108" rx="5" fill="#d7eadb"/>
+    <rect x="181" y="628" width="142" height="198" rx="5" fill="#d7eadb"/>
+    <rect x="181" y="832" width="142" height="233" rx="5" fill="#d7eadb" class="room-surface" data-room-id="room-lab1" data-status="available"/>
+    <rect x="181" y="1071" width="142" height="276" rx="5" fill="#d7eadb"/>
+    <rect x="1203" y="388" width="125" height="214" rx="5" fill="#d7eadb"/>
+    <rect x="1203" y="608" width="125" height="169" rx="5" fill="#d7eadb" class="room-surface" data-room-id="room-211" data-status="available"/>
+    <rect x="1203" y="783" width="125" height="169" rx="5" fill="#d7eadb" class="room-surface" data-room-id="room-210" data-status="available"/>
+    <rect x="1203" y="958" width="125" height="167" rx="5" fill="#d7eadb" class="room-surface" data-room-id="room-209" data-status="available"/>
+    <rect x="1203" y="1131" width="125" height="166" rx="5" fill="#d7eadb" class="room-surface" data-room-id="room-208" data-status="available"/>
+    <rect x="1203" y="1303" width="125" height="144" rx="5" fill="#d7eadb"/>
+    <rect x="984" y="489" width="82" height="127" rx="5" fill="#d7eadb"/>
+    <path d="M434 502 H966 V637 H1054 V1433 H434 Z" fill="#edf2f7"/>
+    <rect x="499" y="1192" width="477" height="254" rx="8" fill="#d7eadb"/>
+    <rect x="343" y="1533" width="129" height="190" rx="5" fill="#d7eadb"/>
+    <rect x="787" y="1652" width="86" height="51" rx="4" fill="#d7eadb"/>
+  </g>
+  <path d="M164 268 L1331 270 L1334 1729 L165 1726 Z" fill="none" stroke="#9bb5cf" stroke-width="15" opacity=".25"/>
+  <!-- exterior perimeter -->
+  <path class="wall" d="M164 268 L1331 270 L1334 1729 L165 1726 Z"/>
+  <rect class="marker" x="158" y="260" width="18" height="18"/>
+  <rect class="marker" x="1322" y="261" width="19" height="18"/>
+  <rect class="marker" x="156" y="1717" width="19" height="18"/>
+  <rect class="marker" x="1325" y="1719" width="18" height="18"/>
+  <!-- top row -->
+  <path class="inner" d="M326 270 V625 M326 270 H1331 M483 270 V385 M789 270 V385 M1098 270 V385 M1185 270 V385 M1331 385 H1185"/>
+  <path class="thin" d="M180 270 V307 M180 270 H198 V305 M326 385 H483 M483 385 H789 M789 385 H1098"/>
+  <!-- top left lab 2 -->
+  <path class="inner" d="M326 385 V625 H180"/>
+  <path class="thin" d="M180 625 H326"/>
+  <!-- top lab -->
+  <!-- dean office -->
+  <!-- top right small room/person symbol -->
+  <path class="thin" d="M1185 270 V385 M1185 385 H1331"/>
+  <circle cx="1240" cy="295" r="10" class="thin"/>
+  <path class="thin" d="M1240 305 l-5 25 10 10 M1240 314 l-13 12 M1241 316 l12 14"/>
+  <!-- stair at top between lab 2 and lab -->
+  <path class="inner" d="M392 270 V380 M430 270 V380"/>
+  <path class="thin" d="M395 282 H427 M395 296 H427 M395 310 H427 M395 324 H427 M395 338 H427 M395 352 H427 M395 366 H427"/>
+  <path class="thin" d="M438 270 V380 M468 270 V380 M438 284 H468 M438 300 H468 M438 316 H468 M438 332 H468 M438 348 H468 M438 364 H468"/>
+  <!-- left side rooms -->
+  <path class="inner" d="M180 625 H326 V829 H180 M180 829 H326 V1068 H180 M180 1068 H326 V1350 H180"/>
+  <path class="thin" d="M180 829 H326 M180 1068 H326 M180 1350 H326"/>
+  <!-- small oval symbols left -->
+  <ellipse id="indicator-lab" data-room-id="room-lab" cx="636" cy="430" rx="10" ry="15" class="room-indicator" fill="none" stroke="#344b63" stroke-width="4" pointer-events="none"/>
+  <ellipse id="indicator-lab2" data-room-id="room-lab2" cx="350" cy="430" rx="8" ry="15" class="room-indicator" fill="none" stroke="#344b63" stroke-width="4" pointer-events="none"/>
+  <ellipse id="indicator-lab1" data-room-id="room-lab1" cx="350" cy="955" rx="8" ry="15" class="room-indicator" fill="none" stroke="#344b63" stroke-width="4" pointer-events="none"/>
+  <!-- right side rooms and corridor -->
+  <path class="inner" d="M1200 385 V1450 M1331 385 V1450 M1200 385 H1331"/>
+  <path class="inner" d="M1200 605 H1331 M1200 780 H1331 M1200 955 H1331 M1200 1128 H1331 M1200 1300 H1331 M1200 1450 H1331"/>
+  <path class="thin" d="M1200 385 V605 M1200 605 V780 M1200 780 V955 M1200 955 V1128 M1200 1128 V1300 M1200 1300 V1450"/>
+  <!-- corridor symbols -->
+  <ellipse id="indicator-211" data-room-id="room-211" cx="1170" cy="690" rx="10" ry="15" class="room-indicator" fill="none" stroke="#344b63" stroke-width="4" pointer-events="none"/>
+  <ellipse id="indicator-210" data-room-id="room-210" cx="1170" cy="865" rx="10" ry="15" class="room-indicator" fill="none" stroke="#344b63" stroke-width="4" pointer-events="none"/>
+  <ellipse id="indicator-209" data-room-id="room-209" cx="1170" cy="1040" rx="10" ry="15" class="room-indicator" fill="none" stroke="#344b63" stroke-width="4" pointer-events="none"/>
+  <ellipse id="indicator-208" data-room-id="room-208" cx="1170" cy="1210" rx="10" ry="15" class="room-indicator" fill="none" stroke="#344b63" stroke-width="4" pointer-events="none"/>
+  <!-- elevator -->
+  <path class="inner" d="M980 485 V620 H1070 V485 Z"/>
+  <!-- central open area perimeter -->
+  <path class="inner" d="M420 485 H980 V620 H1070 V1450 H420 Z"/>
+  <path class="thin" d="M433 500 H967 V635 H1055 V1435 H433 Z"/>
+  <!-- main central blank courtyard / open floor -->
+  <circle cx="895" cy="745" r="2.8" fill="#333"/>
+  <circle cx="700" cy="950" r="2.2" fill="#333"/>
+  <circle cx="970" cy="1135" r="2.1" fill="#333"/>
+  <!-- central lower office block -->
+  <path class="wall" d="M495 1188 H980 V1450 H495 Z"/>
+  <path class="inner" d="M508 1200 H965 V1437 H508 Z"/>
+  <!-- office interior partitions -->
+  <path class="inner" d="M520 1265 H610 V1400 H555 V1450 M610 1265 V1200"/>
+  <path class="inner" d="M610 1200 H880 M610 1265 H835"/>
+  <path class="thin" d="M610 1230 H830 M610 1245 H830"/>
+  <!-- long desk / shelf -->
+  <rect x="625" y="1220" width="220" height="45" class="thin"/>
+  <path class="thin" d="M650 1220 V1265 M680 1220 V1265 M710 1220 V1265 M740 1220 V1265 M770 1220 V1265 M800 1220 V1265"/>
+  <!-- cabinet at upper right -->
+  <rect x="905" y="1225" width="48" height="95" class="inner"/>
+  <!-- desk and chairs -->
+  <rect x="850" y="1370" width="90" height="55" class="inner"/>
+  <path class="thin" d="M866 1360 V1370 M900 1360 V1370 M934 1360 V1370 M866 1425 V1440 M900 1425 V1440 M934 1425 V1440"/>
+  <rect x="860" y="1350" width="20" height="13" class="thin"/>
+  <rect x="905" y="1350" width="20" height="13" class="thin"/>
+  <rect x="942" y="1385" width="15" height="20" class="thin"/>
+  <rect x="835" y="1385" width="15" height="20" class="thin"/>
+  <!-- doorway and stairs at lower center -->
+  <path class="inner" d="M650 1450 V1370 H720 V1305 H815 V1450"/>
+  <path class="thin" d="M650 1370 H720 M720 1305 H815"/>
+  <path class="inner" d="M620 1450 V1380 H670 V1450"/>
+  <path class="thin" d="M625 1390 H665 M625 1402 H665 M625 1414 H665 M625 1426 H665 M625 1438 H665"/>
+  <path class="inner" d="M780 1450 V1380 H825 V1450"/>
+  <path class="thin" d="M785 1390 H820 M785 1402 H820 M785 1414 H820 M785 1426 H820 M785 1438 H820"/>
+  <!-- right lower stair run -->
+  <path class="inner" d="M980 1450 H1070 V1515 H980"/>
+  <path class="thin" d="M990 1455 V1510 M1005 1455 V1510 M1020 1455 V1510 M1035 1455 V1510 M1050 1455 V1510"/>
+  <!-- bottom corridor -->
+  <path class="inner" d="M326 1450 H1200 V1728 M326 1450 V1728"/>
+  <path class="thin" d="M326 1535 H1200 M326 1620 H1200"/>
+  <!-- bottom left staircase -->
+  <path class="inner" d="M180 1350 H270 V1450 H180 M180 1450 V1600 H270 V1726"/>
+  <path class="thin" d="M190 1458 H260 M190 1475 H260 M190 1492 H260 M190 1509 H260 M190 1526 H260 M190 1543 H260 M190 1560 H260 M190 1577 H260"/>
+  <path class="inner" d="M270 1450 V1600 M270 1600 H326"/>
+  <path class="thin" d="M278 1460 H318 M278 1477 H318 M278 1494 H318 M278 1511 H318 M278 1528 H318 M278 1545 H318 M278 1562 H318 M278 1579 H318"/>
+  <!-- CR room -->
+  <path class="inner" d="M340 1530 H475 V1726 H340 Z"/>
+  <!-- bottom access hatch -->
+  <rect x="785" y="1650" width="90" height="55" class="inner"/>
+  <!-- bottom right door / small fixture -->
+  <path class="thin" d="M1280 1690 V1720 H1315 M1280 1690 A30 30 0 0 1 1310 1720"/>
+  <!-- bottom left door -->
+  <path class="thin" d="M180 1690 V1720 H210 M180 1690 A30 30 0 0 0 210 1720"/>
+  <!-- staircase treads near bottom left / access -->
+  <path class="inner" d="M270 1600 H340 V1726"/>
+  <path class="thin" d="M280 1608 V1718 M296 1608 V1718 M312 1608 V1718 M328 1608 V1718"/>
+  <!-- room partition details -->
+  <path class="thin" d="M326 270 V320 M326 385 H420 M1098 270 V385"/>
+  <!-- tiny door swing near elevator -->
+  <path class="thin" d="M980 620 A45 45 0 0 0 1025 665"/>
+<text x="565" y="335" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="500" letter-spacing="2" fill="#171717">LAB</text><text x="940" y="327" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" letter-spacing="1.6" fill="#171717">DEAN'S OFFICE</text><g transform="rotate(90 253 447)"><text x="253" y="447.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" letter-spacing="1.0" fill="#171717">LAB 2</text></g><g transform="rotate(90 253 727)"><text x="253" y="704.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">MA'AM</text><text x="253" y="727.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">MINAH'S</text><text x="253" y="750.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">OFFICE</text></g><g transform="rotate(90 253 948)"><text x="253" y="948.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" letter-spacing="1.0" fill="#171717">LAB 1</text></g><g transform="rotate(90 253 1209)"><text x="253" y="1209.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" letter-spacing="1.0" fill="#171717">OFFICE</text></g><g transform="rotate(90 1265 495)"><text x="1265" y="484.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" letter-spacing="1.0" fill="#171717">FACULTY</text><text x="1265" y="505.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" letter-spacing="1.0" fill="#171717">OFFICE</text></g><g transform="rotate(90 1265 692)"><text x="1265" y="681.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">ROOM</text><text x="1265" y="703.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">211</text></g><g transform="rotate(90 1265 867)"><text x="1265" y="856.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">ROOM</text><text x="1265" y="878.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">210</text></g><g transform="rotate(90 1265 1041)"><text x="1265" y="1030.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">ROOM</text><text x="1265" y="1052.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">209</text></g><g transform="rotate(90 1265 1214)"><text x="1265" y="1203.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">ROOM</text><text x="1265" y="1225.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" letter-spacing="1.0" fill="#171717">208</text></g><g transform="rotate(90 1265 1375)"><text x="1265" y="1356.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" letter-spacing="1.0" fill="#171717">2ND ROOM</text><text x="1265" y="1375.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" letter-spacing="1.0" fill="#171717">DEAN'S</text><text x="1265" y="1394.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" letter-spacing="1.0" fill="#171717">OFFICE</text></g><g transform="rotate(90 1025 552)"><text x="1025" y="552.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" letter-spacing="1.0" fill="#171717">ELEVATOR</text></g><text x="405" y="1640" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" letter-spacing="1.4" fill="#171717">CR</text><text x="830" y="1674" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="500" letter-spacing="0.4" fill="#171717">ACES</text><text x="830" y="1692" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="500" letter-spacing="0.4" fill="#171717">MACHINE</text></svg>

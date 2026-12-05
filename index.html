@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | RoomifyGo</title>
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <main class="auth-wrapper">
+      <div class="auth-card">
+        <!-- Brand Header -->
+        <header class="brand-header">
+          <div class="brand-logo" aria-hidden="true">
+            <img
+              src="/img/earistlogo.svg"
+              alt="EARIST Logo"
+              width="48"
+              height="48"
+              style="display: block; object-fit: contain"
+            />
+          </div>
+          <span class="brand-name"> ROOMIFYGO</span>
+          <span class="brand-subtitle"
+            >Classroom &amp; Laboratory Monitoring Portal</span
+          >
+        </header>
+
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-description">
+          Sign in with your institutional credentials to continue.
+        </p>
+
+        <!-- Alert Notification Area -->
+        <div id="alertBox" class="alert hidden" role="alert"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g., juan.delacruz@earist.edu.ph"
+              autocomplete="email"
+              required
+            />
+            <small class="field-error" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <small class="field-error" id="passwordError"></small>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" name="rememberMe" />
+              <span>Remember Me</span>
+            </label>
+            <button type="button" id="forgotPasswordBtn" class="text-link">
+              Forgot Password?
+            </button>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn btn-primary">
+            <span class="btn-text">Log In</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <footer class="auth-footer">
+          <p>
+            Don't have an account?
+            <a href="register.html" class="text-link">Create an account</a>
+          </p>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div
+      id="resetModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resetModalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="resetModalTitle">Reset Password</h2>
+          <button
+            type="button"
+            id="closeModalBtn"
+            class="close-btn"
+            aria-label="Close modal"
+          >
+            &times;
+          </button>
+        </div>
+        <p class="modal-description">
+          Enter your registered email address and we will send you a password
+          reset link.
+        </p>
+        <div id="resetAlertBox" class="alert hidden" role="alert"></div>
+        <form id="resetForm" novalidate>
+          <div class="form-group">
+            <label for="resetEmail">Email Address</label>
+            <input
+              type="email"
+              id="resetEmail"
+              placeholder="Enter your registered email"
+              required
+            />
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="cancelResetBtn" class="btn btn-secondary">
+              Cancel
+            </button>
+            <button type="submit" id="sendResetBtn" class="btn btn-primary">
+              <span class="btn-text">Send Reset Link</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Rules para sa Users collection
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId
+                    && request.resource.data.role == 'professor'
+                    && request.resource.data.fullName is string
+                    && request.resource.data.idNumber is string
+                    && request.resource.data.email is string
+                    && !('password' in request.resource.data);
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.role == resource.data.role
+                    && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    // Rules para sa Rooms collection (Para mawala ang Missing or insufficient permissions error)
+    match /rooms/{roomId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+  }
+}
