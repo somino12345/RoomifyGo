@@ -3,7 +3,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-aut
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 // =========================================================================
-// REPLACE WITH YOUR FIREBASE PROJECT CONFIGURATION
+// FIREBASE PROJECT CONFIGURATION
 // Find this in Firebase Console > Project Settings > General > Your apps
 // =========================================================================
 const firebaseConfig = {
