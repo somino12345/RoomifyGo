@@ -74,7 +74,6 @@
 
       <!-- CENTER MAIN AREA -->
       <main class="main-workspace">
-        <!-- Dashboard Statistics -->
         <!-- Dashboard Statistics (Clickable Cards) -->
         <section class="top-stats-bar" aria-label="Room occupancy statistics">
           <div
@@ -422,7 +421,7 @@
               </div>
 
               <div class="form-group">
-                <label>Grade &amp; Section (Account)</label>
+                <label>Account Type</label>
                 <input
                   type="text"
                   id="modalAutoGradeSection"
@@ -430,6 +429,17 @@
                   disabled
                 />
               </div>
+            </div>
+            <div id="professorSectionGroup" class="form-group">
+              <label for="modalProfessorSection" id="professorSectionLabel"
+                >Handled Section (Professor) *</label
+              >
+              <input
+                type="text"
+                id="modalProfessorSection"
+                placeholder="e.g., BSCPE 1A"
+              />
+              <small class="field-error" id="professorSectionError"></small>
             </div>
           </div>
 

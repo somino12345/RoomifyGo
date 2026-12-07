@@ -12,6 +12,7 @@ import {
   updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
+
 // Clickable Top Stat Cards & Reserved Overview Modal
 const statTotalCard = document.getElementById("statTotalCard");
 const statAvailableCard = document.getElementById("statAvailableCard");
@@ -112,6 +113,9 @@ const occupiedEndPreview = document.getElementById("occupiedEndPreview");
 const modalAutoUserName = document.getElementById("modalAutoUserName");
 const modalAutoGradeSection = document.getElementById("modalAutoGradeSection");
 const saveRoomBtn = document.getElementById("saveRoomBtn");
+const professorSectionGroup = document.getElementById("professorSectionGroup");
+const professorSectionLabel = document.getElementById("professorSectionLabel");
+const modalProfessorSection = document.getElementById("modalProfessorSection");
 
 let currentAuthUser = null;
 let currentUserData = null;
@@ -128,78 +132,67 @@ const SECOND_FLOOR_ROOMS = [
     roomId: "room-lab2",
     roomNumber: "LAB2",
     label: "LAB2",
-    xMin: 181,
-    xMax: 324,
-    yMin: 272,
-    yMax: 622,
-    dotX: 350,
-    dotY: 430,
+    xMin: 225,
+    xMax: 500,
+    yMin: 800,
+    yMax: 905,
+    dotX: 362,
+    dotY: 780,
   },
   {
     roomId: "room-lab",
     roomNumber: "LAB",
     label: "LAB",
-    xMin: 486,
-    xMax: 786,
-    yMin: 273,
-    yMax: 381,
-    dotX: 636,
-    dotY: 430,
+    xMin: 130,
+    xMax: 235,
+    yMin: 530,
+    yMax: 750,
+    dotX: 260,
+    dotY: 640,
   },
   {
     roomId: "room-lab1",
     roomNumber: "LAB1",
     label: "LAB1",
-    xMin: 181,
-    xMax: 323,
-    yMin: 832,
-    yMax: 1065,
-    dotX: 350,
-    dotY: 955,
+    xMin: 720,
+    xMax: 940,
+    yMin: 800,
+    yMax: 905,
+    dotX: 830,
+    dotY: 780,
   },
   {
     roomId: "room-211",
     roomNumber: "211",
     label: "ROOM 211",
-    xMin: 1203,
-    xMax: 1328,
-    yMin: 608,
-    yMax: 777,
-    dotX: 1170,
-    dotY: 690,
+    xMin: 490,
+    xMax: 690,
+    yMin: 140,
+    yMax: 245,
+    dotX: 590,
+    dotY: 265,
   },
   {
     roomId: "room-210",
     roomNumber: "210",
     label: "ROOM 210",
-    xMin: 1203,
-    xMax: 1328,
-    yMin: 783,
-    yMax: 952,
-    dotX: 1170,
-    dotY: 865,
+    xMin: 690,
+    xMax: 890,
+    yMin: 140,
+    yMax: 245,
+    dotX: 790,
+    dotY: 265,
   },
   {
     roomId: "room-209",
     roomNumber: "209",
     label: "ROOM 209",
-    xMin: 1203,
-    xMax: 1328,
-    yMin: 958,
-    yMax: 1125,
-    dotX: 1170,
-    dotY: 1040,
-  },
-  {
-    roomId: "room-208",
-    roomNumber: "208",
-    label: "ROOM 208",
-    xMin: 1203,
-    xMax: 1328,
-    yMin: 1131,
-    yMax: 1297,
-    dotX: 1170,
-    dotY: 1210,
+    xMin: 890,
+    xMax: 1090,
+    yMin: 140,
+    yMax: 245,
+    dotX: 990,
+    dotY: 265,
   },
 ];
 
@@ -387,6 +380,36 @@ function getAccountGradeAndSection() {
     return currentUserData.gradeAndSection.trim();
   }
   return currentUserData?.role ? `${currentUserData.role} (No Section)` : "—";
+}
+
+function getAccountTypeDisplay() {
+  const role = String(currentUserData?.role || "").trim();
+  if (role.toLowerCase() === "professor") {
+    return "Professor";
+  }
+  if (role.toLowerCase() === "officer") {
+    const position = String(currentUserData?.position || "").trim();
+    return position ? `Officer - ${position}` : "Officer";
+  }
+  return role || "Member";
+}
+
+function isProfessorUser() {
+  return String(currentUserData?.role || "").toLowerCase() === "professor";
+}
+
+function getResolvedGradeAndSection(requireProfessorInput = false) {
+  if (isProfessorUser()) {
+    const typedSection = (modalProfessorSection?.value || "").trim();
+    if (requireProfessorInput && !typedSection) {
+      return "";
+    }
+    return typedSection || getAccountGradeAndSection();
+  }
+  return (
+    String(currentUserData?.gradeAndSection || "").trim() ||
+    getAccountGradeAndSection()
+  );
 }
 
 // 1. Firebase Auth Session Check
@@ -1095,7 +1118,42 @@ function syncModalWithRoomState(room, resetInputs = true) {
   modalCurrentStatusBadge.className = `badge ${getStatusBadgeClass(effectiveStatus)}`;
 
   modalAutoUserName.value = getAccountUsername();
-  modalAutoGradeSection.value = getAccountGradeAndSection();
+  modalAutoGradeSection.value = getAccountTypeDisplay();
+
+  const isProf = isProfessorUser();
+
+  if (professorSectionGroup) {
+    professorSectionGroup.classList.remove("hidden");
+  }
+
+  if (professorSectionLabel) {
+    professorSectionLabel.textContent = isProf
+      ? "Handled Section (Professor) *"
+      : "Grade & Section";
+  }
+
+  if (modalProfessorSection) {
+    if (isProf) {
+      modalProfessorSection.readOnly = false;
+      modalProfessorSection.disabled = false;
+      modalProfessorSection.placeholder = "e.g., BSCPE 1A";
+      if (resetInputs) {
+        modalProfessorSection.value = "";
+        modalProfessorSection.classList.remove("input-invalid");
+        const errEl = document.getElementById("professorSectionError");
+        if (errEl) errEl.textContent = "";
+      }
+    } else {
+      modalProfessorSection.value =
+        String(currentUserData?.gradeAndSection || "").trim() || "";
+      modalProfessorSection.placeholder = "Grade & Section";
+      modalProfessorSection.readOnly = true;
+      modalProfessorSection.disabled = true;
+      modalProfessorSection.classList.remove("input-invalid");
+      const errEl = document.getElementById("professorSectionError");
+      if (errEl) errEl.textContent = "";
+    }
+  }
 
   // Render upcoming reservations with Cancel button for owner
   modalResCount.textContent = upcomingReservations.length;
@@ -1312,6 +1370,17 @@ roomDetailsForm.addEventListener("submit", async (e) => {
     return;
   }
 
+  const resolvedSection = getResolvedGradeAndSection(true);
+  if (isProfessorUser() && !resolvedSection) {
+    const errEl = document.getElementById("professorSectionError");
+    if (errEl) {
+      errEl.textContent = "Please enter the section handling this room.";
+    }
+    modalProfessorSection.classList.add("input-invalid");
+    setModalAlert("Handled section is required for professors.", "error");
+    return;
+  }
+
   const now = Date.now();
   const { activeSession, upcomingReservations } = getEffectiveRoomState(room);
 
@@ -1364,7 +1433,7 @@ roomDetailsForm.addEventListener("submit", async (e) => {
         ownerUid: currentAuthUser.uid,
         userUid: currentAuthUser.uid,
         userName: getAccountUsername(),
-        gradeAndSection: getAccountGradeAndSection(),
+        gradeAndSection: resolvedSection,
         purpose,
         scheduleDate: getTodayDateString(),
         startTimeMs: startMs,
@@ -1441,7 +1510,7 @@ roomDetailsForm.addEventListener("submit", async (e) => {
     id: `res_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     ownerUid: currentAuthUser.uid,
     userName: getAccountUsername(),
-    gradeAndSection: getAccountGradeAndSection(),
+    gradeAndSection: resolvedSection,
     purpose,
     date: dateVal,
     startTimeMs: startMs,
@@ -1465,7 +1534,7 @@ roomDetailsForm.addEventListener("submit", async (e) => {
         ownerUid: currentAuthUser.uid,
         userUid: currentAuthUser.uid,
         userName: getAccountUsername(),
-        gradeAndSection: getAccountGradeAndSection(),
+        gradeAndSection: resolvedSection,
         purpose,
         scheduleDate: dateVal,
         startTimeMs: startMs,
@@ -1495,6 +1564,7 @@ roomDetailsForm.addEventListener("submit", async (e) => {
     updateModeVisibility();
   }
 });
+
 // ==========================================================================
 // CLICKABLE STAT CARDS & RESERVED ROOMS OVERVIEW MODAL LOGIC
 // ==========================================================================
