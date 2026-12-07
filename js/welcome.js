@@ -126,7 +126,7 @@ let isSeedingRooms = false;
 let isProcessingAutomation = false;
 let automationTimer = null;
 
-// 7 Rooms Only: LAB, LAB1, LAB2, 208, 209, 210, 211 (Direct SVG Coordinates)
+// 6 Rooms Only: LAB, LAB1, LAB2, 208, 209, 210, 211 (Direct SVG Coordinates)
 const SECOND_FLOOR_ROOMS = [
   {
     roomId: "room-lab2",
