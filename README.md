@@ -1,4 +1,4 @@
-# JuanTeng's System — Authentication Module
+# RoomifyGo — Authentication Module
 
 Initial authentication module (Login, Registration, Forgot Password, and Session Protection) for ROOMIFYGO System, a classroom and laboratory room monitoring portal.
 
@@ -30,5 +30,4 @@ Option A: Using VS Code Live Server (Recommended)
 
 Option B: Using Python
 `bash
-cd juanteng-system
 python -m http.server 8000
